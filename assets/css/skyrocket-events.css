@@ -559,6 +559,10 @@ ul.list-view li {
   content: " : " !important;
 }
 
+.time-indicator.time-indicator-hidden {
+  display: none;
+}
+
 .skyrocket-event-detail {
   padding: 2rem 0 0 0;
   margin-left: auto;

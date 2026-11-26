@@ -40,3 +40,12 @@ function skyrocket_get_nth_occurrence_date(string $year_month, int $weekday, int
     return $first->setDate((int) $first->format('Y'), (int) $first->format('m'), $target_day)->format('Y-m-d');
 }
 
+function get_time_indicator_class($time_label, $show_all_day_indicator)
+{
+    if (($time_label == "All day") && (!$show_all_day_indicator)) {
+        return "time-indicator time-indicator-hidden";
+    } else {
+        return "time-indicator";
+
+    }
+}

@@ -729,19 +729,22 @@ function skyrocket_events_calendar_shortcode($atts): string
                             $time_label = !empty($item['all_day'])
                                 ? 'All day'
                                 : $item['start']->format('H:i') . ' - ' . $item['end']->format('H:i');
+
+                            $time_indicator_class = get_time_indicator_class($time_label, $show_all_day_indicator);
+
                             $can_click = ($item['click_through'] ?? true) === true;
                             $li_class = $item['category_classes'] ?? '';
                             ?>
                             <li<?php echo $li_class !== '' ? ' class="' . esc_attr($li_class) . '"' : ''; ?>>
                                 <?php $is_event_private = is_event_private($item['title']); ?>
                                 <?php if ($is_event_private) { ?>
-                                    <strong class="time-indicator">
+                                    <strong class="<? echo ($time_indicator_class) ?>">
                                         <?php echo esc_html($time_label); ?>
                                     </strong>
                                     <span class="private-event"><?php echo esc_html($item['title']); ?></span>
                                 <?php } elseif ($can_click) { ?>
                                     <a href="<?php echo esc_url($item['url']); ?>" style="text-decoration: none; color: inherit;">
-                                        <strong class="time-indicator">
+                                        <strong class="<? echo ($time_indicator_class) ?>">
                                             <?php echo esc_html($time_label); ?>
                                         </strong>
                                         <?php echo esc_html($item['title']); ?>
@@ -816,13 +819,14 @@ function skyrocket_events_calendar_shortcode($atts): string
                                         $time_label = !empty($item['all_day'])
                                             ? 'All day'
                                             : $item['start']->format('H:i') . ' - ' . $item['end']->format('H:i');
+                                        $time_indicator_class = get_time_indicator_class($time_label, $show_all_day_indicator);
                                         $can_click = ($item['click_through'] ?? true) === true;
                                         $li_class = $item['category_classes'] ?? '';
                                         ?>
                                         <li<?php echo $li_class !== '' ? ' class="' . esc_attr($li_class) . '"' : ''; ?>>
                                             <?php $is_event_private = is_event_private($item['title']); ?>
                                             <?php if ($is_event_private): ?>
-                                                <strong class="time-indicator">
+                                                <strong class="<? echo ($time_indicator_class) ?>">
                                                     <?php echo esc_html($time_label); ?>
                                                 </strong>
                                                 <span class="private-event">
@@ -830,7 +834,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                                 </span>
                                             <?php elseif ($can_click): ?>
                                                 <a href="<?php echo esc_url($item['url']); ?>" style="text-decoration: none; color: inherit;">
-                                                    <strong class="list-view-time time-indicator">
+                                                    <strong class="list-view-time <? echo ($time_indicator_class) ?>">
                                                         <?php echo esc_html($time_label); ?>
                                                     </strong>
                                                     <span>
@@ -838,7 +842,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                                     </span>
                                                 </a>
                                             <?php else: ?>
-                                                <strong class="list-view-time time-indicator">
+                                                <strong class="list-view-time <? echo ($time_indicator_class) ?>">
                                                     <?php echo esc_html($time_label); ?>
                                                 </strong>
                                                 <span>
@@ -926,13 +930,14 @@ function skyrocket_events_calendar_shortcode($atts): string
                                         $time_label = !empty($item['all_day'])
                                             ? 'All day'
                                             : $item['start']->format('H:i') . ' - ' . $item['end']->format('H:i');
+                                        $time_indicator_class = get_time_indicator_class($time_label, $show_all_day_indicator);
                                         $can_click = ($item['click_through'] ?? true) === true;
                                         $li_class = $item['category_classes'] ?? '';
                                         ?>
                                         <li<?php echo $li_class !== '' ? ' class="' . esc_attr($li_class) . '"' : ''; ?>>
                                             <?php $is_event_private = is_event_private($item['title']); ?>
                                             <?php if ($is_event_private): ?>
-                                                <strong class="time-indicator">
+                                                <strong class="<? echo ($time_indicator_class) ?>">
                                                     <?php echo esc_html($time_label); ?>
                                                 </strong>
                                                 <span class="private-event">
@@ -940,7 +945,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                                 </span>
                                             <?php elseif ($can_click): ?>
                                                 <a href="<?php echo esc_url($item['url']); ?>" style="text-decoration: none; color: inherit;">
-                                                    <strong class="list-view-time time-indicator">
+                                                    <strong class="list-view-time <? echo ($time_indicator_class) ?>">
                                                         <?php echo esc_html($time_label); ?>
                                                     </strong>
                                                     <span>
@@ -948,7 +953,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                                     </span>
                                                 </a>
                                             <?php else: ?>
-                                                <strong class="list-view-time time-indicator">
+                                                <strong class="list-view-time <? echo ($time_indicator_class) ?>">
                                                     <?php echo esc_html($time_label); ?>
                                                 </strong>
                                                 <span>
