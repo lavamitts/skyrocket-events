@@ -6,6 +6,23 @@
 defined('ABSPATH') || exit;
 
 /**
+ * Build the event link URL, omitting the occurrence query argument for single events.
+ */
+function skyrocket_events_item_url(WP_Post $event, string $occurrence_date, string $frequency): string
+{
+    $permalink = get_permalink($event);
+    if (!is_string($permalink) || $permalink === '') {
+        return '';
+    }
+
+    if ($frequency === 'none') {
+        return $permalink;
+    }
+
+    return add_query_arg('occurrence', $occurrence_date, $permalink);
+}
+
+/**
  * Render calendar or event list.
  *
  * Usage: [skyrocket_calendar] or [pavilion_calendar]
@@ -317,7 +334,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                             $days[$moved_date_key][] = [
                                                 'post_id' => $event->ID,
                                                 'title' => get_the_title($event),
-                                                'url' => add_query_arg('occurrence', $moved_date_key, get_permalink($event)),
+                                                'url' => skyrocket_events_item_url($event, $moved_date_key, $frequency),
                                                 'start' => $moved_start,
                                                 'end' => $moved_end,
                                                 'all_day' => $is_all_day,
@@ -337,7 +354,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                                 $days[$original_date_key][] = [
                                     'post_id' => $event->ID,
                                     'title' => get_the_title($event),
-                                    'url' => add_query_arg('occurrence', $original_date_key, get_permalink($event)),
+                                    'url' => skyrocket_events_item_url($event, $original_date_key, $frequency),
                                     'start' => $occurrence_start,
                                     'end' => $occurrence_end,
                                     'all_day' => $is_all_day,
@@ -378,7 +395,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                     $days[$moved_date_key][] = [
                         'post_id' => $event->ID,
                         'title' => get_the_title($event),
-                        'url' => add_query_arg('occurrence', $moved_date_key, get_permalink($event)),
+                        'url' => skyrocket_events_item_url($event, $moved_date_key, $frequency),
                         'start' => $moved_start,
                         'end' => $moved_end,
                         'all_day' => $is_all_day,
@@ -501,11 +518,7 @@ function skyrocket_events_calendar_shortcode($atts): string
                         $days[$moved_date_key][] = [
                             'post_id' => $event->ID,
                             'title' => get_the_title($event),
-                            'url' => add_query_arg(
-                                'occurrence',
-                                $moved_date_key,
-                                get_permalink($event)
-                            ),
+                            'url' => skyrocket_events_item_url($event, $moved_date_key, $frequency),
                             'start' => $moved_start,
                             'end' => $moved_end,
                             'all_day' => $is_all_day,
@@ -530,11 +543,7 @@ function skyrocket_events_calendar_shortcode($atts): string
             $days[$original_date_key][] = [
                 'post_id' => $event->ID,
                 'title' => get_the_title($event),
-                'url' => add_query_arg(
-                    'occurrence',
-                    $original_date_key,
-                    get_permalink($event)
-                ),
+                'url' => skyrocket_events_item_url($event, $original_date_key, $frequency),
                 'start' => $occurrence_start,
                 'end' => $occurrence_end,
                 'all_day' => $is_all_day,
@@ -595,11 +604,7 @@ function skyrocket_events_calendar_shortcode($atts): string
             $days[$moved_date_key][] = [
                 'post_id' => $event->ID,
                 'title' => get_the_title($event),
-                'url' => add_query_arg(
-                    'occurrence',
-                    $moved_date_key,
-                    get_permalink($event)
-                ),
+                'url' => skyrocket_events_item_url($event, $moved_date_key, $frequency),
                 'start' => $moved_start,
                 'end' => $moved_end,
                 'all_day' => $is_all_day,

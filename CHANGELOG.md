@@ -56,3 +56,11 @@
 ## 1.1.1 - Event categories
 
 - Added event categories
+
+## 1.1.2 - Small enhancements
+
+- All day time indicator class
+
+## 1.1.3 - Remove occurrence querystring variable from single event URLs
+
+- Remove occurrence querystring variable from single event URLs

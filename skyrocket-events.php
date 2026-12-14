@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Skyrocket Events
  * Description: Custom event management and calendar.
- * Version: 1.1.1
+ * Version: 1.1.3
  * Requires PHP: 8.1
  * Text Domain: skyrocket-events
  */
